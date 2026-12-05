@@ -4,6 +4,12 @@ use quiver_db::Database;
 use quiver_http::{HttpOptions, router, serve_tls, tls_config};
 use rcgen::{CertificateParams, CertifiedIssuer, KeyPair};
 
+/// reqwest is built without a crypto provider; install rustls' `ring` one.
+#[allow(deprecated)] // ring has no post-quantum key exchange; the server still uses it.
+fn install_crypto_provider() {
+    let _ = rustls::crypto::ring::default_provider().install_default();
+}
+
 struct Pki {
     ca: CertifiedIssuer<'static, KeyPair>,
     server_cert: String,
@@ -42,10 +48,9 @@ async fn start(pki: &Pki, client_ca: Option<&str>) -> u16 {
 }
 
 fn client(pki: &Pki) -> reqwest::ClientBuilder {
+    install_crypto_provider();
     let ca = reqwest::Certificate::from_pem(pki.ca.pem().as_bytes()).unwrap();
-    reqwest::Client::builder()
-        .tls_built_in_root_certs(false)
-        .add_root_certificate(ca)
+    reqwest::Client::builder().tls_certs_only([ca])
 }
 
 #[tokio::test]
@@ -57,16 +62,13 @@ async fn serves_https() {
     let res = client(&pki).build().unwrap().get(&url).send().await.unwrap();
     assert_eq!(res.status(), 200);
 
-    // Plain HTTP and untrusted certificates are refused.
+    // Plain HTTP and untrusted certificates are refused. (`client` installed the provider.)
     assert!(
         reqwest::get(format!("http://localhost:{port}/health"))
             .await
             .is_err()
     );
-    let untrusted = reqwest::Client::builder()
-        .tls_built_in_root_certs(false)
-        .build()
-        .unwrap();
+    let untrusted = reqwest::Client::builder().tls_certs_only([]).build().unwrap();
     assert!(untrusted.get(&url).send().await.is_err());
 }
 

@@ -22,14 +22,14 @@ export function Media({
             src={asset(src.startsWith("/") ? src : `/media/${src}`)}
             alt={alt}
             loading={priority ? "eager" : "lazy"}
-            className={`w-full rounded-2xl shadow-2xl ring-1 shadow-black/50 ring-white/10 ${className}`}
+            className={`w-full rounded-2xl border-2 border-ink shadow-block ${className}`}
         />
     );
     if (!caption) return img;
     return (
         <figure className="not-prose my-8">
             {img}
-            <figcaption className="mt-3 text-center text-sm text-mist-400">
+            <figcaption className="mt-3 text-center text-sm text-stone">
                 {caption}
             </figcaption>
         </figure>

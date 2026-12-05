@@ -22,6 +22,7 @@ use reqwest::{Method, RequestBuilder, StatusCode, Url};
 use serde::de::DeserializeOwned;
 use serde::{Deserialize, Serialize};
 use serde_json::{Value, json};
+use std::sync::Once;
 use std::time::Duration;
 
 /// Errors returned by [`Client`].
@@ -581,6 +582,7 @@ impl Client {
     }
 
     fn build(raw: &str, timeout: Duration, tls: Option<&TlsOptions>) -> Result<Self> {
+        install_crypto_provider();
         // A trailing slash makes `Url::join` append rather than replace the last segment.
         let base = Url::parse(&format!("{}/", raw.trim_end_matches('/')))
             .map_err(|_| ClientError::InvalidUrl(raw.to_owned()))?;
@@ -596,9 +598,7 @@ impl Client {
                 if certs.is_empty() {
                     return Err(ClientError::Tls("no certificate in ca_pem".into()));
                 }
-                for cert in certs {
-                    http = http.add_root_certificate(cert);
-                }
+                http = http.tls_certs_merge(certs);
             }
             if let Some(pem) = &tls.identity_pem {
                 http = http.identity(reqwest::Identity::from_pem(pem)?);
@@ -986,6 +986,24 @@ fn seg(s: &str) -> String {
         }
     }
     out
+}
+
+/// Installs rustls' `ring` crypto provider as the process default, unless one
+/// is already installed.
+///
+/// reqwest is built without a provider of its own (Quiver uses `ring`
+/// throughout, and a second provider would leave rustls unable to pick a
+/// default), so this must run before any `reqwest::Client` is built. [`Client`]
+/// calls it itself; call it before building another `reqwest::Client`.
+pub fn install_crypto_provider() {
+    static ONCE: Once = Once::new();
+    ONCE.call_once(|| {
+        // Err means another provider is already the default, which is fine.
+        // rustls 0.23.48 deprecates ring (no post-quantum key exchange); Quiver
+        // stays on it until it moves to aws-lc-rs.
+        #[allow(deprecated)]
+        let _ = rustls::crypto::ring::default_provider().install_default();
+    });
 }
 
 #[cfg(test)]

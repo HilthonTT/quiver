@@ -51,6 +51,9 @@ async fn http_health(addr: SocketAddr) -> Result<(), String> {
 
 /// Like [`http_health`] over TLS. The probe runs next to the server and
 /// checks that it answers, not who it is, so the certificate is not verified.
+// rustls 0.23.48 deprecates the ring provider (no post-quantum key exchange);
+// Quiver stays on ring until it moves to aws-lc-rs.
+#[allow(deprecated)]
 async fn https_health(addr: SocketAddr) -> Result<(), String> {
     let fail = |e: std::io::Error| format!("{addr}: {e}");
     let config =
@@ -121,6 +124,7 @@ impl ServerCertVerifier for AnyCertificate {
         Ok(HandshakeSignatureValid::assertion())
     }
 
+    #[allow(deprecated)] // ring, as in `https_health`.
     fn supported_verify_schemes(&self) -> Vec<rustls::SignatureScheme> {
         rustls::crypto::ring::default_provider()
             .signature_verification_algorithms

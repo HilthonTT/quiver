@@ -13,13 +13,13 @@ export default function DocsLayout({ children }: { children: React.ReactNode }) 
           </div>
         </aside>
         <main className="min-w-0 py-10 lg:py-14">
-          <details className="mb-8 rounded-xl border border-white/10 p-4 lg:hidden">
-            <summary className="cursor-pointer text-sm font-medium text-mist-300">Documentation menu</summary>
+          <details className="mb-8 rounded-xl border-2 border-ink bg-card p-4 shadow-block-sm lg:hidden">
+            <summary className="cursor-pointer text-sm font-medium text-ink-soft">Documentation menu</summary>
             <div className="mt-4">
               <DocsSidebar />
             </div>
           </details>
-          <article className="prose prose-invert max-w-3xl prose-headings:tracking-tight prose-h1:text-4xl prose-h1:font-semibold prose-a:text-sky prose-a:no-underline hover:prose-a:underline prose-strong:text-white prose-th:text-mist-100 prose-td:text-mist-300">
+          <article className="prose prose-invert max-w-3xl prose-headings:tracking-tight prose-h1:text-4xl prose-h1:font-extrabold prose-headings:font-bold prose-a:text-rust prose-a:font-medium prose-a:underline-offset-4 prose-a:no-underline hover:prose-a:underline prose-strong:text-ink prose-th:text-ink prose-td:text-ink-soft">
             {children}
           </article>
           <div className="max-w-3xl">

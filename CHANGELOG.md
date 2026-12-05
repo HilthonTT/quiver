@@ -23,6 +23,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 
+- **Rust client on reqwest 0.13**: `quiver-client` and the TUI now verify HTTPS servers against the operating system's
+  certificate store (rustls-platform-verifier) instead of a bundled Mozilla root list; `TlsOptions::ca_pem` still adds
+  roots on top. reqwest is built without a crypto provider of its own, so Quiver stays on `ring` alone:
+  `quiver_client::install_crypto_provider()` installs it (the `Client` constructors call it), and code that builds its own
+  `reqwest::Client` in the same process should call it first.
 - The keys file refuses unknown fields, so that a misspelt `collections` cannot grant a key every collection.
 - `Collection::scroll` returns `Result<ScrollPage>`: it fails with `CollectionNotFound` on a dropped, renamed or replaced
   handle instead of panicking.

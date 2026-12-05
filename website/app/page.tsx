@@ -18,28 +18,15 @@ import { SiteFooter } from "@/components/site-footer";
 import { SiteHeader } from "@/components/site-header";
 import { site } from "@/lib/site";
 
-const flight = ["#2dd4bf", "#30c8dc", "#38bdf8", "#5ca4f8", "#818cf8"];
-
-/** Soft streaks behind the hero, like arrows loosed from a quiver. */
-function Flight() {
+/** The banner's dot grid behind the hero, with a faint rust glow. */
+function Backdrop() {
     return (
         <div
             aria-hidden
-            className="pointer-events-none absolute inset-x-0 top-0 -z-10 h-[56rem] overflow-hidden [mask-image:linear-gradient(to_bottom,black_45%,transparent)]"
+            className="pointer-events-none absolute inset-x-0 top-0 -z-10 h-[48rem] overflow-hidden"
         >
-            <div className="bg-grid absolute inset-0" />
-            {flight.map((c, i) => (
-                <div
-                    key={c}
-                    className="absolute left-1/2 h-28 w-[140%] -translate-x-1/2 rounded-[100%] blur-3xl"
-                    style={{
-                        top: `${6 + i * 7}rem`,
-                        background: c,
-                        opacity: 0.06 + (4 - i) * 0.01,
-                        transform: `translateX(-50%) rotate(${-9 + i * 1.5}deg)`,
-                    }}
-                />
-            ))}
+            <div className="bg-dots absolute inset-0" />
+            <div className="absolute top-24 left-1/2 h-72 w-[60rem] -translate-x-1/2 rounded-[100%] bg-rust/10 blur-3xl" />
         </div>
     );
 }
@@ -59,14 +46,14 @@ function Section({
 }) {
     return (
         <section id={id} className="mx-auto max-w-7xl scroll-mt-24 px-5 py-24">
-            <p className="font-mono text-xs uppercase tracking-[0.25em] text-teal">
+            <p className="font-mono text-xs uppercase tracking-[0.25em] font-semibold text-rust">
                 {eyebrow}
             </p>
-            <h2 className="mt-3 max-w-3xl text-3xl font-semibold tracking-tight text-white sm:text-4xl">
+            <h2 className="mt-3 max-w-3xl text-3xl font-extrabold tracking-tight text-ink sm:text-4xl">
                 {title}
             </h2>
             {intro && (
-                <p className="mt-4 max-w-2xl text-lg leading-relaxed text-mist-300">
+                <p className="mt-4 max-w-2xl text-lg leading-relaxed text-ink-soft">
                     {intro}
                 </p>
             )}
@@ -86,18 +73,18 @@ function Sample({
     code: string;
 }) {
     return (
-        <div className="flex min-w-0 flex-col overflow-hidden rounded-3xl border border-white/[0.07] bg-ink-950">
-            <div className="flex items-center justify-between border-b border-white/[0.07] px-6 py-3">
-                <span className="text-sm font-semibold text-white">
+        <div className="flex min-w-0 flex-col overflow-hidden rounded-3xl border-2 border-ink bg-ink shadow-[4px_4px_0_0_var(--color-rust)]">
+            <div className="flex items-center justify-between border-b border-paper/10 px-6 py-3">
+                <span className="text-sm font-semibold text-paper">
                     {title}
                 </span>
-                <span className="font-mono text-xs text-mist-400">{lang}</span>
+                <span className="font-mono text-xs text-faded">{lang}</span>
             </div>
             {/* The card keeps its padding; only the inner area scrolls, so the scrollbar stays off the rounded edge. */}
             {/* The scroll area fills the rest of the card, so every card's scrollbar sits at the same height. */}
             <div className="relative flex min-h-0 min-w-0 flex-1 flex-col px-6 pt-5 pb-4">
-                <div className="min-h-0 min-w-0 flex-1 overflow-x-auto pb-2">
-                    <pre className="w-max min-w-full font-mono text-[0.8rem] leading-6 text-mist-300">
+                <div className="min-h-0 min-w-0 flex-1 overflow-x-auto pb-2 scroll-on-ink">
+                    <pre className="w-max min-w-full font-mono text-[0.8rem] leading-6 text-line">
                         <code>
                             {code.split("\n").map((line, i) => {
                                 const comment = /^\s*(#|\/\/)/.test(line);
@@ -106,7 +93,7 @@ function Sample({
                                         key={i}
                                         className={
                                             comment
-                                                ? "text-mist-400"
+                                                ? "text-faded"
                                                 : undefined
                                         }
                                     >
@@ -121,7 +108,7 @@ function Sample({
                 {/* A soft fade on the right edge, the full height of the code but clear of the scrollbar. */}
                 <div
                     aria-hidden
-                    className="pointer-events-none absolute top-5 right-6 bottom-[calc(1rem+10px)] w-10 bg-gradient-to-l from-ink-950 to-transparent"
+                    className="pointer-events-none absolute top-5 right-6 bottom-[calc(1rem+10px)] w-10 bg-gradient-to-l from-ink to-transparent"
                 />
             </div>
         </div>
@@ -215,25 +202,25 @@ export default function Home() {
         <>
             <SiteHeader />
             <main className="relative isolate">
-                <Flight />
+                <Backdrop />
 
                 {/* Hero */}
                 <section className="mx-auto max-w-7xl px-5 pt-20 pb-16 text-center sm:pt-28">
                     <Link
                         href="/docs/"
-                        className="inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/[0.03] px-4 py-1.5 text-xs text-mist-300 transition hover:border-white/25 hover:text-white"
+                        className="inline-flex items-center gap-2 rounded-full border-2 border-ink bg-card px-4 py-1.5 text-xs font-medium text-ink-soft shadow-block-sm transition hover:-translate-y-px hover:text-ink"
                     >
-                        <span className="size-1.5 rounded-full bg-teal" />
+                        <span className="size-1.5 rounded-full bg-rust" />
                         Pre-1.0 · MIT licensed · Rust 1.89+
                         <ArrowRight className="size-3" />
                     </Link>
-                    <h1 className="mx-auto mt-8 max-w-4xl text-6xl font-semibold tracking-tight text-white sm:text-8xl">
-                        <span className="text-gradient">Quiver</span>
+                    <h1 className="mx-auto mt-8 max-w-4xl text-6xl font-extrabold tracking-tight text-ink sm:text-8xl">
+                        Quiver<span className="text-rust">.</span>
                     </h1>
-                    <p className="mx-auto mt-5 max-w-3xl text-2xl font-medium tracking-tight text-white sm:text-3xl">
+                    <p className="mx-auto mt-5 max-w-3xl text-2xl font-semibold tracking-tight text-ink sm:text-3xl">
                         {site.tagline}.
                     </p>
-                    <p className="mx-auto mt-6 max-w-2xl text-lg leading-relaxed text-mist-300">
+                    <p className="mx-auto mt-6 max-w-2xl text-lg leading-relaxed text-ink-soft">
                         Store vectors with JSON metadata, find their nearest
                         neighbours with HNSW, exact or k-d tree search, and
                         filter as you go. Run it as a server with REST and gRPC,
@@ -244,13 +231,13 @@ export default function Home() {
                         <div className="flex flex-wrap justify-center gap-3">
                             <Link
                                 href="/docs/quick-start/"
-                                className="inline-flex items-center gap-2 rounded-xl bg-white px-5 py-2.5 text-sm font-semibold text-ink-900 transition hover:bg-mist-100"
+                                className="inline-flex items-center gap-2 rounded-xl border-2 border-ink bg-rust px-5 py-2.5 text-sm font-semibold text-card shadow-block transition hover:-translate-y-0.5 hover:shadow-[6px_6px_0_0_var(--color-ink)] active:translate-y-0 active:shadow-block-sm"
                             >
                                 Get started <ArrowRight className="size-4" />
                             </Link>
                             <a
                                 href={site.repo}
-                                className="inline-flex items-center gap-2 rounded-xl border border-white/10 px-5 py-2.5 text-sm font-semibold text-white transition hover:border-white/30"
+                                className="inline-flex items-center gap-2 rounded-xl border-2 border-ink bg-card px-5 py-2.5 text-sm font-semibold text-ink shadow-block transition hover:-translate-y-0.5 hover:shadow-[6px_6px_0_0_var(--color-ink)] active:translate-y-0 active:shadow-block-sm"
                             >
                                 <GithubIcon /> Star on GitHub
                             </a>
@@ -265,7 +252,7 @@ export default function Home() {
                     title={
                         <>
                             A whole vector database,{" "}
-                            <span className="text-gradient">
+                            <span className="text-rust">
                                 no dependencies to run
                             </span>
                             .
@@ -273,14 +260,16 @@ export default function Home() {
                     }
                     intro="One binary serves REST on port 6900 and gRPC on 6901. Collections, indexes, the write-ahead log and the snapshot archives are all Quiver's own code."
                 >
-                    <div className="grid gap-px overflow-hidden rounded-3xl border border-white/[0.07] bg-white/[0.07] sm:grid-cols-2 lg:grid-cols-4">
+                    <div className="grid gap-px overflow-hidden rounded-3xl border-2 border-ink bg-ink shadow-block sm:grid-cols-2 lg:grid-cols-4">
                         {features.map(({ icon: Icon, title, text }) => (
-                            <div key={title} className="bg-ink-850 p-7">
-                                <Icon className="size-5 text-teal" />
-                                <h3 className="mt-4 font-semibold text-white">
+                            <div key={title} className="bg-card p-7">
+                                <span className="inline-flex rounded-lg border-2 border-ink bg-paper p-2 text-rust">
+                                    <Icon className="size-4" />
+                                </span>
+                                <h3 className="mt-4 font-semibold text-ink">
                                     {title}
                                 </h3>
-                                <p className="mt-1.5 text-sm leading-relaxed text-mist-300">
+                                <p className="mt-1.5 text-sm leading-relaxed text-ink-soft">
                                     {text}
                                 </p>
                             </div>
@@ -289,16 +278,16 @@ export default function Home() {
                     <div className="mt-5 grid gap-5 sm:grid-cols-2">
                         <Link
                             href="/docs/python/"
-                            className="group flex items-center gap-4 rounded-3xl border border-white/[0.07] bg-ink-850 p-7 transition hover:border-white/20"
+                            className="group flex items-center gap-4 rounded-3xl border-2 border-ink bg-card p-7 shadow-block transition hover:-translate-y-0.5 hover:shadow-[6px_6px_0_0_var(--color-ink)]"
                         >
-                            <span className="inline-flex rounded-xl bg-white/5 p-2.5 text-sky ring-1 ring-white/10">
+                            <span className="inline-flex rounded-xl border-2 border-ink bg-paper p-2.5 text-rust">
                                 <Boxes className="size-5" />
                             </span>
                             <span>
-                                <span className="block font-semibold text-white">
+                                <span className="block font-semibold text-ink">
                                     Python and Rust clients
                                 </span>
-                                <span className="mt-1 block text-sm text-mist-300">
+                                <span className="mt-1 block text-sm text-ink-soft">
                                     Typed sync and async Python with numpy
                                     support, and an async Rust client.
                                 </span>
@@ -306,16 +295,16 @@ export default function Home() {
                         </Link>
                         <Link
                             href="/docs/tui/"
-                            className="group flex items-center gap-4 rounded-3xl border border-white/[0.07] bg-ink-850 p-7 transition hover:border-white/20"
+                            className="group flex items-center gap-4 rounded-3xl border-2 border-ink bg-card p-7 shadow-block transition hover:-translate-y-0.5 hover:shadow-[6px_6px_0_0_var(--color-ink)]"
                         >
-                            <span className="inline-flex rounded-xl bg-white/5 p-2.5 text-sky ring-1 ring-white/10">
+                            <span className="inline-flex rounded-xl border-2 border-ink bg-paper p-2.5 text-rust">
                                 <SquareTerminal className="size-5" />
                             </span>
                             <span>
-                                <span className="block font-semibold text-white">
+                                <span className="block font-semibold text-ink">
                                     A terminal UI
                                 </span>
-                                <span className="mt-1 block text-sm text-mist-300">
+                                <span className="mt-1 block text-sm text-ink-soft">
                                     Browse collections, insert, search and
                                     manage snapshots, with optional text
                                     embeddings.
@@ -339,7 +328,7 @@ export default function Home() {
                     </div>
                     <Link
                         href="/docs/quick-start/"
-                        className="mt-8 inline-flex items-center gap-2 font-semibold text-sky hover:underline"
+                        className="mt-8 inline-flex items-center gap-2 font-semibold text-rust underline-offset-4 hover:underline"
                     >
                         Walk through the quick start{" "}
                         <ArrowRight className="size-4" />
@@ -348,15 +337,15 @@ export default function Home() {
 
                 {/* CTA */}
                 <section className="mx-auto max-w-7xl px-5 pb-28">
-                    <div className="relative overflow-hidden rounded-3xl border border-white/[0.07] bg-ink-850 px-8 py-16 text-center">
+                    <div className="relative overflow-hidden rounded-3xl border-2 border-ink bg-card px-8 py-16 shadow-block text-center">
                         <div
                             aria-hidden
-                            className="absolute inset-0 -z-0 bg-gradient-to-br from-teal/10 via-transparent to-indigo/15"
+                            className="bg-dots absolute inset-0 -z-0 opacity-70"
                         />
-                        <h2 className="relative text-3xl font-semibold tracking-tight text-white sm:text-4xl">
+                        <h2 className="relative text-3xl font-extrabold tracking-tight text-ink sm:text-4xl">
                             Clone it, run it, search.
                         </h2>
-                        <p className="relative mx-auto mt-4 max-w-xl text-mist-300">
+                        <p className="relative mx-auto mt-4 max-w-xl text-ink-soft">
                             One command builds and starts the server with a
                             local data directory. The docs cover the rest, from
                             filters to snapshots to API keys.
@@ -367,7 +356,7 @@ export default function Home() {
                         <div className="relative mt-6 flex justify-center">
                             <Link
                                 href="/docs/"
-                                className="inline-flex items-center gap-2 rounded-xl bg-white px-5 py-2.5 text-sm font-semibold text-ink-900 transition hover:bg-mist-100"
+                                className="inline-flex items-center gap-2 rounded-xl border-2 border-ink bg-rust px-5 py-2.5 text-sm font-semibold text-card shadow-block transition hover:-translate-y-0.5 hover:shadow-[6px_6px_0_0_var(--color-ink)] active:translate-y-0 active:shadow-block-sm"
                             >
                                 Read the docs <ArrowRight className="size-4" />
                             </Link>

@@ -17,7 +17,7 @@ export function DocsSidebar() {
         <nav className="space-y-8 text-sm">
             {docs.map((section) => (
                 <div key={section.title}>
-                    <p className="mb-2 px-3 font-mono text-xs uppercase tracking-widest text-mist-400">
+                    <p className="mb-2 px-3 font-mono text-xs font-semibold uppercase tracking-widest text-stone">
                         {section.title}
                     </p>
                     <ul className="space-y-0.5">
@@ -29,8 +29,8 @@ export function DocsSidebar() {
                                         href={link.href}
                                         className={`block rounded-lg px-3 py-1.5 transition ${
                                             active
-                                                ? "bg-teal/10 font-medium text-teal"
-                                                : "text-mist-300 hover:bg-white/5 hover:text-white"
+                                                ? "bg-rust/10 font-semibold text-rust shadow-[inset_3px_0_0_0_var(--color-rust)]"
+                                                : "text-ink-soft hover:bg-sand hover:text-ink"
                                         }`}
                                     >
                                         {link.title}
@@ -54,16 +54,16 @@ export function DocsPager() {
             ? allDocs[index + 1]
             : undefined;
     return (
-        <div className="mt-16 grid gap-4 border-t border-white/5 pt-8 sm:grid-cols-2">
+        <div className="mt-16 grid gap-4 border-t border-line pt-8 sm:grid-cols-2">
             {prev ? (
                 <Link
                     href={prev.href}
-                    className="group rounded-xl border border-white/10 p-4 transition hover:border-white/25"
+                    className="group rounded-xl border-2 border-ink bg-card p-4 shadow-block-sm transition hover:-translate-y-0.5 hover:shadow-block"
                 >
-                    <span className="flex items-center gap-1 text-xs text-mist-400">
+                    <span className="flex items-center gap-1 text-xs text-stone">
                         <ArrowLeft className="size-3" /> Previous
                     </span>
-                    <span className="mt-1 block font-medium text-white">
+                    <span className="mt-1 block font-medium text-ink">
                         {prev.title}
                     </span>
                 </Link>
@@ -73,12 +73,12 @@ export function DocsPager() {
             {next && (
                 <Link
                     href={next.href}
-                    className="group rounded-xl border border-white/10 p-4 text-right transition hover:border-white/25"
+                    className="group rounded-xl border-2 border-ink bg-card p-4 text-right shadow-block-sm transition hover:-translate-y-0.5 hover:shadow-block"
                 >
-                    <span className="flex items-center justify-end gap-1 text-xs text-mist-400">
+                    <span className="flex items-center justify-end gap-1 text-xs text-stone">
                         Next <ArrowRight className="size-3" />
                     </span>
-                    <span className="mt-1 block font-medium text-white">
+                    <span className="mt-1 block font-medium text-ink">
                         {next.title}
                     </span>
                 </Link>

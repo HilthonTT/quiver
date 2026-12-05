@@ -48,7 +48,7 @@ export function Logo() {
     return (
         <span className="flex items-center gap-2.5">
             <LogoMark />
-            <span className="font-mono text-lg font-semibold tracking-tight">
+            <span className="font-mono text-lg font-bold tracking-tight text-ink">
                 quiver
             </span>
         </span>

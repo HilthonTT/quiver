@@ -11,16 +11,16 @@ export function Callout({
     const Icon = warn ? TriangleAlert : Info;
     return (
         <div
-            className={`not-prose my-6 flex gap-3 rounded-xl border p-4 text-sm leading-relaxed ${
+            className={`not-prose my-6 flex gap-3 rounded-xl border-2 p-4 text-sm leading-relaxed ${
                 warn
-                    ? "border-warning/30 bg-warning/5 text-mist-100"
-                    : "border-sky/30 bg-sky/5 text-mist-100"
+                    ? "border-warning bg-warning/10 text-ink"
+                    : "border-ink bg-card text-ink"
             }`}
         >
             <Icon
-                className={`mt-0.5 size-4 shrink-0 ${warn ? "text-warning" : "text-sky"}`}
+                className={`mt-0.5 size-4 shrink-0 ${warn ? "text-warning" : "text-rust"}`}
             />
-            <div className="[&_code]:rounded [&_code]:bg-white/10 [&_code]:px-1 [&_code]:font-mono">
+            <div className="[&_code]:rounded [&_code]:bg-sand [&_code]:px-1 [&_code]:font-mono">
                 {children}
             </div>
         </div>
@@ -29,7 +29,7 @@ export function Callout({
 
 export function Kbd({ children }: { children: React.ReactNode }) {
     return (
-        <kbd className="rounded-md border border-white/15 border-b-white/25 bg-ink-800 px-1.5 py-0.5 font-mono text-[0.8em] text-mist-100">
+        <kbd className="rounded-md border border-faded border-b-2 border-b-stone bg-card px-1.5 py-0.5 font-mono text-[0.8em] text-ink">
             {children}
         </kbd>
     );

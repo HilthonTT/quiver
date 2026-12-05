@@ -34,6 +34,7 @@ struct Item {
 impl Embedder {
     /// Creates an embedder for `config`.
     pub fn new(config: EmbeddingConfig) -> Result<Self, String> {
+        quiver_client::install_crypto_provider();
         let http = reqwest::Client::builder()
             .timeout(Duration::from_secs(60))
             .build()

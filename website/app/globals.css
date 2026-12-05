@@ -5,25 +5,28 @@
   --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
   --font-mono: var(--font-jetbrains), ui-monospace, monospace;
 
-  /* The logo's palette: teal, sky and indigo on deep navy. */
-  --color-ink-950: #03070f;
-  --color-ink-900: #050a14;
-  --color-ink-850: #0b1324;
-  --color-ink-800: #111b30;
-  --color-ink-700: #1c2a44;
-  --color-ink-600: #2a3b5a;
-  --color-mist-400: #8e9ab0;
-  --color-mist-300: #c9d2e1;
-  --color-mist-100: #f1f5fb;
-  --color-teal: #2dd4bf;
-  --color-sky: #38bdf8;
-  --color-indigo: #818cf8;
-  --color-warning: #f9b81f;
-  --color-success: #4ade80;
+  /* The logo's palette (scripts/make_logo.py): ink and rust on cream paper. */
+  --color-paper: #f8f2e7;
+  --color-card: #fffbf3;
+  --color-sand: #efe6d6;
+  --color-line: #e3d8c5;
+  --color-faded: #b5a893;
+  --color-stone: #74675b;
+  --color-ink-soft: #4a413a;
+  --color-ink: #201c19;
+  --color-rust-light: #e07a3c;
+  --color-rust: #b34b13; /* the logo's #bb5015, a touch darker so small text passes WCAG AA */
+  --color-rust-dark: #8e3a0c;
+  --color-warning: #965c0c;
+  --color-success: #3f7d3a;
+
+  /* Hard offset shadows, like the logo's thick outlines. */
+  --shadow-block: 4px 4px 0 0 var(--color-ink);
+  --shadow-block-sm: 3px 3px 0 0 var(--color-ink);
 }
 
 :root {
-  color-scheme: dark;
+  color-scheme: light;
 }
 
 html {
@@ -31,34 +34,42 @@ html {
 }
 
 body {
-  background: var(--color-ink-900);
-  color: var(--color-mist-100);
+  background: var(--color-paper);
+  color: var(--color-ink);
 }
 
 ::selection {
-  background: var(--color-teal);
-  color: var(--color-ink-900);
+  background: var(--color-rust);
+  color: var(--color-card);
 }
 
-/* Gradient text for headings: teal to sky to indigo, like the logo. */
-.text-gradient {
-  background: linear-gradient(100deg, var(--color-teal), var(--color-sky) 50%, var(--color-indigo));
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
+/* The banner's dot grid, fading out from the top of the hero. */
+.bg-dots {
+  background-image: radial-gradient(var(--color-line) 1.8px, transparent 1.8px);
+  background-size: 22px 22px;
+  mask-image: radial-gradient(ellipse 75% 60% at 50% 25%, black, transparent);
 }
 
-/* Faint grid behind the hero, the logo's pixel grid writ large. */
-.bg-grid {
-  background-image:
-    linear-gradient(to right, rgb(255 255 255 / 0.035) 1px, transparent 1px),
-    linear-gradient(to bottom, rgb(255 255 255 / 0.035) 1px, transparent 1px);
-  background-size: 44px 44px;
-  mask-image: radial-gradient(ellipse 70% 60% at 50% 30%, black, transparent);
+/* Prose on paper. */
+.prose {
+  --tw-prose-body: var(--color-ink-soft);
+  --tw-prose-headings: var(--color-ink);
+  --tw-prose-lead: var(--color-ink-soft);
+  --tw-prose-links: var(--color-rust);
+  --tw-prose-bold: var(--color-ink);
+  --tw-prose-counters: var(--color-stone);
+  --tw-prose-bullets: var(--color-faded);
+  --tw-prose-hr: var(--color-line);
+  --tw-prose-quotes: var(--color-ink);
+  --tw-prose-quote-borders: var(--color-rust);
+  --tw-prose-captions: var(--color-stone);
+  --tw-prose-code: var(--color-ink);
+  --tw-prose-th-borders: var(--color-ink);
+  --tw-prose-td-borders: var(--color-line);
 }
 
 /*
- * Scrollbars: thin, faint and part of the dark UI. Chromium and Safari use
+ * Scrollbars: thin and faint. Chromium and Safari use
  * the ::-webkit-scrollbar rules below. The standard properties are only for
  * browsers without them (Firefox): Chromium ignores every ::-webkit-scrollbar
  * rule once scrollbar-width or scrollbar-color is set, and then draws arrows.
@@ -66,13 +77,18 @@ body {
 @supports not selector(::-webkit-scrollbar) {
   * {
     scrollbar-width: thin;
-    scrollbar-color: rgb(255 255 255 / 0.14) transparent;
+    scrollbar-color: rgb(32 28 25 / 0.2) transparent;
   }
 
   /* Brighten a scroll container's thumb while the pointer is over it. The
      page's own scrollbar (html) stays faint: the pointer is always over it. */
   body *:hover {
-    scrollbar-color: rgb(255 255 255 / 0.28) transparent;
+    scrollbar-color: rgb(32 28 25 / 0.4) transparent;
+  }
+
+  .scroll-on-ink,
+  .prose pre {
+    scrollbar-color: rgb(248 242 231 / 0.25) transparent;
   }
 }
 
@@ -87,14 +103,27 @@ body {
 }
 
 ::-webkit-scrollbar-thumb {
-  background: rgb(255 255 255 / 0.14);
+  background: rgb(32 28 25 / 0.2);
   background-clip: padding-box;
   border: 3px solid transparent;
   border-radius: 9999px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: rgb(56 189 248 / 0.5);
+  background: rgb(179 75 19 / 0.7);
+  background-clip: padding-box;
+}
+
+/* Code panels are dark ink, so their scrollbars are light. */
+.scroll-on-ink::-webkit-scrollbar-thumb,
+.prose pre::-webkit-scrollbar-thumb {
+  background: rgb(248 242 231 / 0.25);
+  background-clip: padding-box;
+}
+
+.scroll-on-ink::-webkit-scrollbar-thumb:hover,
+.prose pre::-webkit-scrollbar-thumb:hover {
+  background: rgb(224 122 60 / 0.8);
   background-clip: padding-box;
 }
 
@@ -110,9 +139,10 @@ body {
 .prose figure[data-rehype-pretty-code-figure] {
   position: relative;
   margin: 1.5rem 0;
-  background: var(--color-ink-950);
-  border: 1px solid var(--color-ink-700);
+  background: var(--color-ink);
+  border: 2px solid var(--color-ink);
   border-radius: 0.75rem;
+  box-shadow: 4px 4px 0 0 var(--color-rust);
   padding: 0.35rem 0.35rem 0.4rem;
 }
 
@@ -125,7 +155,7 @@ body {
   bottom: 1.1rem;
   width: 1.75rem;
   border-radius: 0 0.6rem 0 0;
-  background: linear-gradient(to left, var(--color-ink-950), transparent);
+  background: linear-gradient(to left, var(--color-ink), transparent);
 }
 
 .prose pre {
@@ -144,8 +174,8 @@ body {
 }
 
 .prose :not(pre) > code {
-  background: var(--color-ink-800);
-  border: 1px solid var(--color-ink-700);
+  background: var(--color-sand);
+  border: 1px solid var(--color-line);
   border-radius: 0.375rem;
   padding: 0.1rem 0.35rem;
   font-weight: 500;

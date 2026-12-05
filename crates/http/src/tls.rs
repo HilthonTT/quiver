@@ -38,6 +38,9 @@ pub fn server_config(
     }
     let key = PrivateKeyDer::from_pem_slice(key_pem).map_err(|e| invalid("TLS private key", &e))?;
 
+    // rustls 0.23.48 deprecates the ring provider (no post-quantum key exchange);
+    // Quiver stays on ring until it moves to aws-lc-rs.
+    #[allow(deprecated)]
     let provider = Arc::new(rustls::crypto::ring::default_provider());
     let builder = rustls::ServerConfig::builder_with_provider(Arc::clone(&provider))
         .with_safe_default_protocol_versions()
