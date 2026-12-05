@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="assets/wordmark.svg" alt="Quiver" width="480">
+  <img src="assets/banner.svg" alt="Quiver: a fast, embeddable vector database in Rust" width="100%">
 </p>
 
 <p align="center">
